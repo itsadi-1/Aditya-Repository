@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17112f">
+  <title>Happy Birthday!</title>
+  <style>
+    :root { --pink:#ff75a8; --yellow:#ffd66b; --ink:#211936; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; min-height:100vh; color:white; font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+      background: radial-gradient(circle at 15% 15%,#633b91 0,transparent 30%),
+                  radial-gradient(circle at 85% 20%,#9a3d75 0,transparent 28%),
+                  linear-gradient(145deg,#17112f,#24133e 55%,#3a1b4d);
+      overflow-x:hidden;
+    }
+    .stars { position:fixed; inset:0; pointer-events:none; opacity:.55;
+      background-image: radial-gradient(#fff 1px,transparent 1px);
+      background-size:44px 44px; mask-image:linear-gradient(to bottom,#000,transparent 90%); }
+    .wrap { width:min(920px,92%); margin:auto; position:relative; }
+    header { min-height:92vh; display:grid; place-items:center; text-align:center; padding:70px 0 55px; }
+    .hero { max-width:760px; }
+    .eyebrow { display:inline-block; border:1px solid #ffffff45; border-radius:999px; padding:8px 16px;
+      color:#ffe4ef; letter-spacing:.12em; text-transform:uppercase; font-size:.72rem; }
+    h1 { font-size:clamp(3.1rem,10vw,6.7rem); line-height:.98; margin:25px 0 18px; letter-spacing:-.065em; }
+    h1 span { color:var(--yellow); text-shadow:0 8px 35px #ffd66b40; }
+    .subtitle { color:#e9dff4; font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.7; max-width:590px; margin:0 auto 30px; }
+    .cake { font-size:clamp(5rem,15vw,8rem); display:inline-block; filter:drop-shadow(0 15px 25px #0005); animation:bob 3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform:translateY(-12px) rotate(2deg); } }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .btn { border:0; border-radius:999px; padding:14px 23px; font-weight:750; font-size:.98rem; cursor:pointer;
+      text-decoration:none; transition:transform .2s,filter .2s; display:inline-flex; align-items:center; justify-content:center; }
+    .btn:hover { transform:translateY(-3px); filter:brightness(1.06); }
+    .primary { background:linear-gradient(110deg,var(--pink),#ff9d8d); color:#31172d; box-shadow:0 9px 30px #ff75a844; }
+    .secondary { color:white; border:1px solid #ffffff55; background:#ffffff12; }
+    section { padding:55px 0 75px; }
+    .section-head { text-align:center; margin-bottom:28px; }
+    .section-head h2 { font-size:clamp(2rem,6vw,3rem); margin:0 0 10px; letter-spacing:-.04em; }
+    .section-head p { color:#d8cce6; margin:0; line-height:1.6; }
+    .note { background:#ffffff12; border:1px solid #ffffff25; border-radius:24px; padding:clamp(22px,5vw,38px);
+      box-shadow:0 20px 60px #08031340; backdrop-filter:blur(10px); }
+    .note p { color:#f1e8f8; line-height:1.85; font-size:1.05rem; margin:0; }
+    .form-card { max-width:650px; margin:auto; background:#fff; color:var(--ink); border-radius:26px;
+      padding:clamp(22px,5vw,38px); box-shadow:0 25px 70px #08031355; }
+    .form-card h3 { font-size:1.65rem; margin:0 0 8px; }
+    .form-card .intro { color:#6d6478; margin:0 0 24px; line-height:1.6; }
+    label { display:block; font-weight:700; font-size:.9rem; margin:17px 0 8px; }
+    input, textarea { width:100%; border:1px solid #ded8e5; border-radius:13px; padding:14px 15px;
+      font:inherit; color:var(--ink); background:#fcfbfd; outline:none; }
+    input:focus, textarea:focus { border-color:#bd5f9b; box-shadow:0 0 0 3px #bd5f9b20; }
+    textarea { min-height:135px; resize:vertical; }
+    .form-card button { width:100%; margin-top:20px; }
+    .privacy { font-size:.78rem; color:#81788a; text-align:center; margin:13px 0 0; }
+    footer { text-align:center; padding:0 0 35px; color:#cbbbd8; font-size:.86rem; }
+    .confetti { position:fixed; top:-15px; width:9px; height:14px; z-index:20; pointer-events:none;
+      animation:fall linear forwards; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.85; } }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#fff; color:#291b3a;
+      padding:12px 18px; border-radius:999px; box-shadow:0 8px 30px #0004; opacity:0; transition:.25s; z-index:30; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:520px) { header { min-height:86vh; } .btn { width:100%; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="wrap">
+    <div class="hero">
+      <div class="eyebrow">A little celebration, made with love</div>
+      <div class="cake" aria-hidden="true">🎂</div>
+      <h1>Happy<br><span>Birthday!</span></h1>
+      <p class="subtitle">Today is all about you. May your year be filled with big dreams, unexpected adventures, genuine smiles and memories worth keeping.</p>
+      <div class="actions">
+        <button class="btn primary" onclick="celebrate()">Make a wish ✨</button>
+        <a class="btn secondary" href="#send-wish">Send a birthday message 💌</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="section-head">
+        <h2>Here's to your next chapter 🥂</h2>
+        <p>More laughter. More growth. More reasons to celebrate.</p>
+      </div>
+      <div class="note">
+        <p>Birthdays are a reminder of how much life can hold: new people, new places, lessons, wins and beautiful little moments. Keep being unapologetically yourself, keep chasing what matters, and never forget to enjoy the journey. You deserve a fantastic year ahead. 💜</p>
+      </div>
+    </section>
+
+    <section id="send-wish">
+      <div class="section-head">
+        <h2>Leave a little love 💌</h2>
+        <p>Got a wish, a funny memory, or a message? Send it here.</p>
+      </div>
+      <div class="form-card">
+        <h3>Send your message</h3>
+        <p class="intro">Your message will be sent to the website owner. Make it memorable!</p>
+
+        <!-- IMPORTANT: Replace YOUR_FORM_ID with the form ID from your Formspree dashboard. -->
+        <form action="https://formspree.io/f/https://formspree.io/f/moewnolq" method="POST">
+          <label for="sender">Your name</label>
+          <input id="sender" name="name" type="text" placeholder="What should I call you?" required maxlength="80">
+
+          <label for="email">Your email (optional)</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+
+          <label for="message">Your birthday message</label>
+          <textarea id="message" name="message" placeholder="Write your wishes here..." required maxlength="3000"></textarea>
+
+          <input type="hidden" name="_subject" value="A new birthday message!">
+          <button class="btn primary" type="submit">Send my message 💖</button>
+        </form>
+        <p class="privacy">Your message is sent securely through Formspree. Please don't include private or sensitive information.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Made with 💜 and a little birthday magic.</footer>
+  <div class="toast" id="toast" role="status">Make a wish! ✨</div>
+
+  <script>
+    function celebrate() {
+      const colors = ['#ff75a8','#ffd66b','#9ce8d5','#c9a7ff','#ffffff'];
+      for (let i = 0; i < 85; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2.2 + Math.random() * 2.8) + 's';
+        piece.style.animationDelay = (Math.random() * .7) + 's';
+        piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 6000);
+      }
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

@@ -1,142 +1,432 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17112f">
-  <title>Happy Birthday!</title>
-  <style>
-    :root { --pink:#ff75a8; --yellow:#ffd66b; --ink:#211936; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body {
-      margin:0; min-height:100vh; color:white; font-family:system-ui,-apple-system,Segoe UI,sans-serif;
-      background: radial-gradient(circle at 15% 15%,#633b91 0,transparent 30%),
-                  radial-gradient(circle at 85% 20%,#9a3d75 0,transparent 28%),
-                  linear-gradient(145deg,#17112f,#24133e 55%,#3a1b4d);
-      overflow-x:hidden;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fff5e6);
+    color: #613c50;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #bb7795;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(42px, 9vw, 85px);
+    color: #d65c91;
+    line-height: 1.3;
+}
+
+.subtitle {
+    margin: 15px 0;
+    font-size: 16px;
+    color: #80586c;
+}
+
+.cake {
+    font-size: 100px;
+    margin: 25px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+button {
+    border: none;
+    padding: 14px 27px;
+    border-radius: 30px;
+    background: #d65c91;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #bd4279;
+}
+
+.section {
+    padding: 70px 20px;
+}
+
+.section h2 {
+    font-family: 'Pacifico', cursive;
+    color: #d65c91;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.message-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.8);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #d68eaa22;
+    line-height: 2;
+}
+
+.form-card {
+    max-width: 520px;
+    margin: 25px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px #d68eaa22;
+    text-align: left;
+}
+
+.form-card label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #f0c6d7;
+    border-radius: 12px;
+    font-family: inherit;
+    outline: none;
+    background: #fff9fb;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+    border-color: #d65c91;
+}
+
+.form-card textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-card button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#status {
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+footer {
+    padding: 30px;
+    color: #a87890;
+    font-size: 12px;
+}
+
+.float {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp 9s linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(30deg);
+        opacity: 0;
     }
-    .stars { position:fixed; inset:0; pointer-events:none; opacity:.55;
-      background-image: radial-gradient(#fff 1px,transparent 1px);
-      background-size:44px 44px; mask-image:linear-gradient(to bottom,#000,transparent 90%); }
-    .wrap { width:min(920px,92%); margin:auto; position:relative; }
-    header { min-height:92vh; display:grid; place-items:center; text-align:center; padding:70px 0 55px; }
-    .hero { max-width:760px; }
-    .eyebrow { display:inline-block; border:1px solid #ffffff45; border-radius:999px; padding:8px 16px;
-      color:#ffe4ef; letter-spacing:.12em; text-transform:uppercase; font-size:.72rem; }
-    h1 { font-size:clamp(3.1rem,10vw,6.7rem); line-height:.98; margin:25px 0 18px; letter-spacing:-.065em; }
-    h1 span { color:var(--yellow); text-shadow:0 8px 35px #ffd66b40; }
-    .subtitle { color:#e9dff4; font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.7; max-width:590px; margin:0 auto 30px; }
-    .cake { font-size:clamp(5rem,15vw,8rem); display:inline-block; filter:drop-shadow(0 15px 25px #0005); animation:bob 3s ease-in-out infinite; }
-    @keyframes bob { 50% { transform:translateY(-12px) rotate(2deg); } }
-    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
-    .btn { border:0; border-radius:999px; padding:14px 23px; font-weight:750; font-size:.98rem; cursor:pointer;
-      text-decoration:none; transition:transform .2s,filter .2s; display:inline-flex; align-items:center; justify-content:center; }
-    .btn:hover { transform:translateY(-3px); filter:brightness(1.06); }
-    .primary { background:linear-gradient(110deg,var(--pink),#ff9d8d); color:#31172d; box-shadow:0 9px 30px #ff75a844; }
-    .secondary { color:white; border:1px solid #ffffff55; background:#ffffff12; }
-    section { padding:55px 0 75px; }
-    .section-head { text-align:center; margin-bottom:28px; }
-    .section-head h2 { font-size:clamp(2rem,6vw,3rem); margin:0 0 10px; letter-spacing:-.04em; }
-    .section-head p { color:#d8cce6; margin:0; line-height:1.6; }
-    .note { background:#ffffff12; border:1px solid #ffffff25; border-radius:24px; padding:clamp(22px,5vw,38px);
-      box-shadow:0 20px 60px #08031340; backdrop-filter:blur(10px); }
-    .note p { color:#f1e8f8; line-height:1.85; font-size:1.05rem; margin:0; }
-    .form-card { max-width:650px; margin:auto; background:#fff; color:var(--ink); border-radius:26px;
-      padding:clamp(22px,5vw,38px); box-shadow:0 25px 70px #08031355; }
-    .form-card h3 { font-size:1.65rem; margin:0 0 8px; }
-    .form-card .intro { color:#6d6478; margin:0 0 24px; line-height:1.6; }
-    label { display:block; font-weight:700; font-size:.9rem; margin:17px 0 8px; }
-    input, textarea { width:100%; border:1px solid #ded8e5; border-radius:13px; padding:14px 15px;
-      font:inherit; color:var(--ink); background:#fcfbfd; outline:none; }
-    input:focus, textarea:focus { border-color:#bd5f9b; box-shadow:0 0 0 3px #bd5f9b20; }
-    textarea { min-height:135px; resize:vertical; }
-    .form-card button { width:100%; margin-top:20px; }
-    .privacy { font-size:.78rem; color:#81788a; text-align:center; margin:13px 0 0; }
-    footer { text-align:center; padding:0 0 35px; color:#cbbbd8; font-size:.86rem; }
-    .confetti { position:fixed; top:-15px; width:9px; height:14px; z-index:20; pointer-events:none;
-      animation:fall linear forwards; }
-    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.85; } }
-    .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#fff; color:#291b3a;
-      padding:12px 18px; border-radius:999px; box-shadow:0 8px 30px #0004; opacity:0; transition:.25s; z-index:30; }
-    .toast.show { opacity:1; transform:translate(-50%,0); }
-    @media(max-width:520px) { header { min-height:86vh; } .btn { width:100%; } }
-  </style>
+}
+
+.confetti {
+    position: fixed;
+    width: 9px;
+    height: 12px;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
 </head>
+
 <body>
-  <div class="stars"></div>
-  <header class="wrap">
-    <div class="hero">
-      <div class="eyebrow">A little celebration, made with love</div>
-      <div class="cake" aria-hidden="true">🎂</div>
-      <h1>Happy<br><span>Birthday!</span></h1>
-      <p class="subtitle">Today is all about you. May your year be filled with big dreams, unexpected adventures, genuine smiles and memories worth keeping.</p>
-      <div class="actions">
-        <button class="btn primary" onclick="celebrate()">Make a wish ✨</button>
-        <a class="btn secondary" href="#send-wish">Send a birthday message 💌</a>
-      </div>
+
+<section class="hero">
+
+    <div class="eyebrow">A SPECIAL DAY • A SPECIAL PERSON</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <p class="subtitle">
+        Today is all about you. Make it unforgettable! 💗
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <p style="margin-bottom:25px">
+        Another year, another beautiful chapter.
+    </p>
+
+    <button onclick="celebrate()">
+        Celebrate! 🎉
+    </button>
+
+    <p style="margin-top:35px;font-size:12px;color:#b7849b">
+        ↓ Scroll down for a little surprise ↓
+    </p>
+
+</section>
+
+<section class="section">
+
+    <h2>A little birthday note 💌</h2>
+
+    <div class="message-card">
+        Wishing you endless happiness, countless memories,
+        good health and success in everything you do.
+
+        May this year bring you unexpected adventures,
+        beautiful opportunities and plenty of reasons to smile.
+
+        Keep being amazing. You deserve all the good things
+        life has to offer.
+
+        <br><br>
+        <strong>Have the best birthday ever! ❤️</strong>
     </div>
-  </header>
 
-  <main class="wrap">
-    <section>
-      <div class="section-head">
-        <h2>Here's to your next chapter 🥂</h2>
-        <p>More laughter. More growth. More reasons to celebrate.</p>
-      </div>
-      <div class="note">
-        <p>Birthdays are a reminder of how much life can hold: new people, new places, lessons, wins and beautiful little moments. Keep being unapologetically yourself, keep chasing what matters, and never forget to enjoy the journey. You deserve a fantastic year ahead. 💜</p>
-      </div>
-    </section>
+</section>
 
-    <section id="send-wish">
-      <div class="section-head">
-        <h2>Leave a little love 💌</h2>
-        <p>Got a wish, a funny memory, or a message? Send it here.</p>
-      </div>
-      <div class="form-card">
-        <h3>Send your message</h3>
-        <p class="intro">Your message will be sent to the website owner. Make it memorable!</p>
+<section class="section" id="message">
 
-        <!-- IMPORTANT: Replace YOUR_FORM_ID with the form ID from your Formspree dashboard. -->
-        <form action="https://formspree.io/f/https://formspree.io/f/moewnolq" method="POST">
-          <label for="sender">Your name</label>
-          <input id="sender" name="name" type="text" placeholder="What should I call you?" required maxlength="80">
+    <h2>Your turn! 💌</h2>
 
-          <label for="email">Your email (optional)</label>
-          <input id="email" name="email" type="email" placeholder="you@example.com">
+    <p style="font-size:14px;margin-bottom:20px">
+        Now that you've received your birthday surprise,
+        I have one little request...
+    </p>
 
-          <label for="message">Your birthday message</label>
-          <textarea id="message" name="message" placeholder="Write your wishes here..." required maxlength="3000"></textarea>
+    <div class="form-card">
 
-          <input type="hidden" name="_subject" value="A new birthday message!">
-          <button class="btn primary" type="submit">Send my message 💖</button>
+        <h3 style="text-align:center;color:#d65c91">
+            Send me a message ❤️
+        </h3>
+
+        <p style="text-align:center;font-size:12px;margin-top:8px">
+            Write anything you want to tell me!
+        </p>
+
+        <form id="birthdayForm"
+        action="https://formspree.io/f/moewnolq"
+        method="POST">
+
+            <label>Your name</label>
+            <input
+                type="text"
+                name="Name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label>Your birthday message</label>
+            <textarea
+                name="Birthday Message"
+                placeholder="Type something here..."
+                required
+            ></textarea>
+
+            <input
+                type="hidden"
+                name="_subject"
+                value="New Birthday Website Message! 🎂"
+            >
+
+            <button type="submit" id="sendBtn">
+                Send My Message 💌
+            </button>
+
+            <p id="status"></p>
+
         </form>
-        <p class="privacy">Your message is sent securely through Formspree. Please don't include private or sensitive information.</p>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap">Made with 💜 and a little birthday magic.</footer>
-  <div class="toast" id="toast" role="status">Make a wish! ✨</div>
 
-  <script>
-    function celebrate() {
-      const colors = ['#ff75a8','#ffd66b','#9ce8d5','#c9a7ff','#ffffff'];
-      for (let i = 0; i < 85; i++) {
-        const piece = document.createElement('i');
-        piece.className = 'confetti';
-        piece.style.left = Math.random() * 100 + 'vw';
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDuration = (2.2 + Math.random() * 2.8) + 's';
-        piece.style.animationDelay = (Math.random() * .7) + 's';
-        piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 6000);
-      }
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+    </div>
+
+</section>
+
+<footer>
+    Made with ❤️ just for your special day.
+    <br><br>
+    © A little birthday surprise
+</footer>
+
+<script>
+
+function celebrate() {
+    confettiBurst();
+
+    document.getElementById("message").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function confettiBurst() {
+
+    const symbols = ["🎉", "💗", "✨", "🎈", "💖", "🌸"];
+
+    for (let i = 0; i < 45; i++) {
+
+        const item = document.createElement("div");
+
+        item.className = "float";
+        item.innerText = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 10000);
     }
-  </script>
+
+    for (let i = 0; i < 65; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background =
+            ["#ff7eaa", "#ffd166", "#c9a7eb", "#ffb4a2"]
+            [Math.floor(Math.random() * 4)];
+
+        piece.style.animationDelay = Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+    }
+}
+
+// Automatically show floating hearts occasionally
+
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "float";
+    heart.innerText = "💗";
+    heart.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+
+}, 1800);
+
+
+// Form submission through Formspree
+
+const form = document.getElementById("birthdayForm");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("sendBtn");
+    const status = document.getElementById("status");
+
+    button.disabled = true;
+    button.innerText = "Sending...";
+    status.innerText = "";
+
+    try {
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+
+            status.style.color = "#259b69";
+            status.innerText =
+                "Message sent successfully! Thank you! ❤️";
+
+            form.reset();
+
+        } else {
+
+            status.style.color = "#d64c65";
+            status.innerText =
+                "Something went wrong. Please try again.";
+
+        }
+
+    } catch (error) {
+
+        status.style.color = "#d64c65";
+        status.innerText =
+            "Network error. Please check your internet.";
+
+    }
+
+    button.disabled = false;
+    button.innerText = "Send My Message 💌";
+
+});
+
+</script>
+
 </body>
 </html>
